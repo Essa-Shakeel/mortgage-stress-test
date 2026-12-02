@@ -1,0 +1,14 @@
+{
+  "name": "mortgage-stress-test",
+  "version": "1.0.0",
+  "description": "Will you qualify? GDS/TDS at the stress-test rate, and the max mortgage you can carry.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/mortgage-stress-test/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

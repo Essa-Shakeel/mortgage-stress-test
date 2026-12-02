@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" style="--accent:#2563eb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage Stress Test (Canada) · Free Open-Source Calculator</title>
+<meta name="description" content="Will you qualify? GDS/TDS at the stress-test rate, and the max mortgage you can carry.">
+<meta property="og:title" content="Mortgage Stress Test (Canada)">
+<meta property="og:description" content="Will you qualify? GDS/TDS at the stress-test rate, and the max mortgage you can carry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/mortgage-stress-test/">
+<meta property="og:image" content="https://essa-shakeel.github.io/mortgage-stress-test/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/mortgage-stress-test/assets/og.png">
+<meta name="theme-color" content="#2563eb">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#24 · Housing & Real Estate</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/mortgage-stress-test">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Mortgage Stress Test (Canada)</h1>
+    <p class="lead">Will you qualify? GDS/TDS at the stress-test rate, and the max mortgage you can carry.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label class="field"><span>Gross household income ($ a year)</span><input type="number" name="income" value="135000" min="0" step="any"></label>
+      <label class="field"><span>Other debt payments ($ a month)</span><input type="number" name="debts" value="412" min="0" step="any"><small>Car loan, credit cards, student loans</small></label>
+      <label class="field"><span>Property tax ($ a year)</span><input type="number" name="tax" value="5500" min="0" step="any"></label>
+      <div class="row">
+        <label class="field"><span>Heating ($ a month)</span><input type="number" name="heat" value="100" min="0" step="any"></label>
+        <label class="field"><span>Condo fees ($ a month)</span><input type="number" name="condo" value="0" min="0" step="any"><small>Half is counted</small></label>
+      </div>
+      <label class="field"><span>Mortgage amount</span><input type="number" name="loan" value="494910" min="0" step="any"></label>
+      <div class="row">
+        <label class="field"><span>Contract rate (%)</span><input type="number" name="rate" value="4.39" min="0" step="any"></label>
+        <label class="field"><span>Amortization (years)</span><input type="number" name="amortYears" value="25" min="1" max="30" step="1"></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Limits and payments</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>You must qualify at the higher of your contract rate plus 2 percentage points and a floor of 5.25%. That is the qualifying rate, <code>max(contract + 2, 5.25)</code>. The floor and buffer are set in the <code>RATES</code> object in <code>js/calc.js</code>.</p>
+    <p><strong>GDS</strong> (gross debt service) is <code>(P&amp;I + property tax / 12 + heating + 50% of condo fees) / gross monthly income</code>. The limit is 39%. <strong>TDS</strong> (total debt service) adds your other monthly debts. The limit is 44%.</p>
+    <p>Principal and interest are calculated at the qualifying rate, with semi-annual compounding as Canadian fixed rates use. The largest mortgage is the loan whose P&amp;I fits the room left under each limit, and the lower of the two results is the answer.</p>
+    <p>Limits: this is a first estimate. Lenders use their own income rules, may count only part of rental or bonus income, and may apply other limits. Figures are editable; verify the stress-test floor and the ratio limits for the current year before you rely on them.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/mortgage-stress-test">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

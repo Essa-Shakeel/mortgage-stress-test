@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Qualifying rate: the higher of contract plus 2 points and the 5.25% floor",
+    "GDS and TDS ratios against the 39% and 44% limits",
+    "Largest mortgage that passes each test, and the lower of the two",
+    "Monthly principal and interest at the contract and qualifying rates",
+    "Government figures sit in one RATES object you can edit"
+  ],
+  "how": "Qualifying rate is `max(contract rate + 2, 5.25)`. GDS is `(P&I + tax/12 + heat + 50% of condo fees) / gross monthly income`, and TDS adds other monthly debts. P&I uses semi-annual compounding at the qualifying rate, and the largest mortgage is the loan whose P&I fits the room left under each limit.",
+  "topics": ["mortgage", "canada", "stress-test", "personal-finance"]
+}
